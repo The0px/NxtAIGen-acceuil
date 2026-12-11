@@ -3,45 +3,45 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>NxtAIGen — outils open source&nbsp;: BenchSift, NxtUpdate, NxtGit</title>
+    <title>NxtAIGen — outils open source : comparer les IA, mettre à jour macOS</title>
     <meta
       name="description"
-      content="Outils open source d'un développeur indépendant&nbsp;: BenchSift compare les modèles d'IA, NxtUpdate met à jour vos paquets sur macOS, NxtGit explore GitHub."
+      content="BenchSift compare plus de 1 800 modèles d'IA par benchmark, prix et vitesse. NxtUpdate met à jour Homebrew, npm, pip et Cargo sur Mac en une commande. Open source."
     >
     <link rel="canonical" href="https://nxtaigen.com/">
+    <link rel="alternate" hreflang="fr" href="https://nxtaigen.com/">
+    <link rel="alternate" hreflang="en" href="https://nxtaigen.com/en/">
+    <link rel="alternate" hreflang="x-default" href="https://nxtaigen.com/">
+
     <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" content="#f3f1ea" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#12110e" media="(prefers-color-scheme: dark)">
+    <script>
+      // Avant le premier rendu, sinon le mauvais thème s'affiche un instant. Le reste est dans main.js.
+      try {
+        const saved = localStorage.getItem("theme");
+        if (saved === "light" || saved === "dark") {
+          document.querySelector('meta[name="color-scheme"]').content = saved;
+        }
+      } catch {}
+    </script>
+    <meta name="theme-color" content="#f3f5f7" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#121314" media="(prefers-color-scheme: dark)">
 
     <meta property="og:type" content="website">
     <meta property="og:locale" content="fr_FR">
+    <meta property="og:locale:alternate" content="en_US">
     <meta property="og:site_name" content="NxtAIGen">
     <meta property="og:url" content="https://nxtaigen.com/">
     <meta property="og:title" content="NxtAIGen — outils open source pour développeurs">
     <meta
       property="og:description"
-      content="BenchSift, NxtUpdate, NxtGit&nbsp;: des outils open source conçus et publiés par un développeur indépendant."
+      content="BenchSift compare plus de 1 800 modèles d'IA. NxtUpdate met à jour tout un Mac en une commande. Code ouvert sur GitHub."
     >
     <meta name="twitter:card" content="summary">
 
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" href="/logo.svg" type="image/svg+xml">
 
-    <script>
-      try {
-        const theme = localStorage.getItem("theme");
-        if (theme === "light" || theme === "dark") {
-          document.documentElement.dataset.theme = theme;
-        }
-      } catch {}
-    </script>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&family=IBM+Plex+Mono:wght@400;500&display=swap"
-    >
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/styles.css">
     <script src="/main.js" defer></script>
     <script src="https://rybbit.nxtaigen.com/api/script.js" data-site-id="ae2c3c3258dd" defer></script>
@@ -55,24 +55,74 @@
             "@id": "https://nxtaigen.com/#website",
             "url": "https://nxtaigen.com/",
             "name": "NxtAIGen",
+            "description": "Outils open source pour développeurs : comparateur de modèles d'IA, mise à jour des paquets sur macOS.",
             "inLanguage": "fr",
             "publisher": { "@id": "https://theo.nxtaigen.com/#person" }
           },
           {
             "@type": "Person",
             "@id": "https://theo.nxtaigen.com/#person",
-            "name": "Théo",
+            "name": "Théo Darville",
+            "jobTitle": "Développeur web",
             "url": "https://theo.nxtaigen.com/",
+            "address": { "@type": "PostalAddress", "addressCountry": "BE" },
             "sameAs": ["https://github.com/scorpion7slayer"]
           },
           {
             "@type": "ItemList",
             "name": "Nos outils",
             "itemListElement": [
-              { "@type": "ListItem", "position": 1, "name": "BenchSift", "url": "https://benchsift.nxtaigen.com/" },
-              { "@type": "ListItem", "position": 2, "name": "NxtUpdate", "url": "https://nxtupdate.nxtaigen.com/" },
-              { "@type": "ListItem", "position": 3, "name": "NxtGit", "url": "https://nxtgit.nxtaigen.com/" },
-              { "@type": "ListItem", "position": 4, "name": "Portfolio de Théo", "url": "https://theo.nxtaigen.com/" }
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "item": {
+                  "@type": "WebApplication",
+                  "name": "BenchSift",
+                  "url": "https://benchsift.nxtaigen.com/",
+                  "description": "Comparateur de modèles d'IA : scores de benchmarks, prix par million de tokens, vitesse et fenêtre de contexte, avec les données d'Artificial Analysis, d'OpenRouter et de Hugging Face.",
+                  "applicationCategory": "DeveloperApplication",
+                  "operatingSystem": "Web",
+                  "isAccessibleForFree": true,
+                  "author": { "@id": "https://theo.nxtaigen.com/#person" }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "item": {
+                  "@type": "SoftwareApplication",
+                  "name": "NxtUpdate",
+                  "url": "https://nxtupdate.nxtaigen.com/",
+                  "description": "Outil en ligne de commande qui met à jour Homebrew, npm, pip, Cargo et macOS en une seule commande.",
+                  "applicationCategory": "DeveloperApplication",
+                  "operatingSystem": "macOS",
+                  "isAccessibleForFree": true,
+                  "author": { "@id": "https://theo.nxtaigen.com/#person" }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "item": {
+                  "@type": "WebSite",
+                  "name": "Portfolio de Théo Darville",
+                  "url": "https://theo.nxtaigen.com/"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 4,
+                "item": {
+                  "@type": "SoftwareApplication",
+                  "name": "NxtGit",
+                  "url": "https://nxtgit.nxtaigen.com/",
+                  "description": "Client GitHub de bureau pour macOS, Windows et Linux. Projet archivé.",
+                  "applicationCategory": "DeveloperApplication",
+                  "operatingSystem": "macOS, Windows, Linux",
+                  "isAccessibleForFree": true,
+                  "author": { "@id": "https://theo.nxtaigen.com/#person" }
+                }
+              }
             ]
           }
         ]
@@ -82,26 +132,30 @@
   <body>
     <a class="skip-link" href="#contenu">Aller au contenu</a>
 
-    <header class="site-header">
-      <div class="wrap site-header__inner">
+    <header class="topbar">
+      <div class="wrap topbar__inner">
         <a class="brand" href="/" aria-label="NxtAIGen, accueil">
-          <img src="/logo.svg" alt="" width="28" height="28">
+          <img src="/logo.svg" alt="" width="32" height="32">
           <span>NxtAIGen</span>
         </a>
-        <nav class="site-nav" aria-label="Navigation principale">
+        <nav class="topnav" aria-label="Navigation principale">
           <a href="#outils">Outils</a>
           <a href="#a-propos">À propos</a>
           <a href="https://github.com/scorpion7slayer" rel="me">GitHub</a>
         </nav>
-        <button class="theme-toggle" type="button" hidden aria-label="Changer de thème">
-          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z" />
-          </svg>
-          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="4" />
-            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
-          </svg>
-        </button>
+        <a class="lang" href="/en/" hreflang="en" lang="en">English</a>
+        <div class="theme" role="group" aria-label="Thème" data-theme-control hidden>
+          <span class="theme__pill" aria-hidden="true"></span>
+          <button type="button" data-scheme="light dark" aria-label="Thème du système">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2" /><path d="M8 21h8M12 17v4" /></svg>
+          </button>
+          <button type="button" data-scheme="light" aria-label="Thème clair">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
+          </button>
+          <button type="button" data-scheme="dark" aria-label="Thème sombre">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z" /></svg>
+          </button>
+        </div>
       </div>
     </header>
 
@@ -109,57 +163,79 @@
       <section class="hero" aria-labelledby="hero-title">
         <div class="wrap hero__grid">
           <div class="hero__copy">
-            <p class="kicker">Open source · développeur indépendant</p>
-            <h1 id="hero-title">Des outils open source pour développeurs.</h1>
+            <h1 id="hero-title">Des outils open source pour développeurs</h1>
             <p class="lead">
-              NxtAIGen rassemble les projets que je conçois, code et publie
-              seul&nbsp;: un comparateur de modèles d'IA, un outil qui met à jour
-              tout un Mac en une commande, un client GitHub de bureau et mon
-              portfolio. Chaque outil a son propre site et son code est public.
+              Un comparateur de modèles d'IA, un outil qui met à jour tout un Mac
+              en une commande, un client GitHub et mon portfolio. Je les conçois,
+              les code et les publie seul&nbsp;; chaque outil a son propre site et
+              son code est public sur GitHub.
             </p>
-            <div class="actions">
-              <a class="button button--primary" href="#outils">Voir les outils</a>
-              <a class="button" href="https://github.com/scorpion7slayer">Code sur GitHub</a>
-            </div>
+
+            <nav class="index" aria-label="Les outils NxtAIGen" data-stack-index>
+              <ul>
+                <li>
+                  <a class="row" href="https://benchsift.nxtaigen.com/" data-stack-target="benchsift">
+                    <img class="row__icon row__icon--light" src="/icons/benchsift.svg" alt="" width="40" height="40">
+                    <span class="row__text">
+                      <span class="row__name">BenchSift</span>
+                      <span class="row__what">Comparer plus de 1&nbsp;800 modèles d'IA</span>
+                    </span>
+                    <span class="row__domain">benchsift.nxtaigen.com</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="row" href="https://nxtupdate.nxtaigen.com/" data-stack-target="nxtupdate">
+                    <img class="row__icon" src="/icons/nxtupdate.svg" alt="" width="40" height="40">
+                    <span class="row__text">
+                      <span class="row__name">NxtUpdate</span>
+                      <span class="row__what">Mettre à jour Homebrew, npm, pip et Cargo</span>
+                    </span>
+                    <span class="row__domain">nxtupdate.nxtaigen.com</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="row" href="https://theo.nxtaigen.com/" data-stack-target="portfolio">
+                    <img class="row__icon" src="/icons/theo.svg" alt="" width="40" height="40">
+                    <span class="row__text">
+                      <span class="row__name">Portfolio</span>
+                      <span class="row__what">Théo Darville, développeur web</span>
+                    </span>
+                    <span class="row__domain">theo.nxtaigen.com</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="row" href="https://nxtgit.nxtaigen.com/" data-stack-target="nxtgit">
+                    <span class="row__icon row__icon--initials" aria-hidden="true">NG</span>
+                    <span class="row__text">
+                      <span class="row__name">NxtGit <span class="chip chip--archived">Archivé</span></span>
+                      <span class="row__what">Client GitHub de bureau</span>
+                    </span>
+                    <span class="row__domain">nxtgit.nxtaigen.com</span>
+                  </a>
+                </li>
+              </ul>
+            </nav>
           </div>
 
-          <nav class="index" aria-labelledby="index-title">
-            <h2 class="index__title" id="index-title">Sommaire</h2>
-            <ol class="index__list">
-              <li>
-                <a class="index__row" href="https://benchsift.nxtaigen.com/">
-                  <span class="index__num">01</span>
-                  <span class="index__name">BenchSift</span>
-                  <span class="index__what">Comparer les modèles d'IA</span>
-                  <span class="index__domain">benchsift.nxtaigen.com</span>
-                </a>
-              </li>
-              <li>
-                <a class="index__row" href="https://nxtupdate.nxtaigen.com/">
-                  <span class="index__num">02</span>
-                  <span class="index__name">NxtUpdate</span>
-                  <span class="index__what">Tout mettre à jour sur macOS</span>
-                  <span class="index__domain">nxtupdate.nxtaigen.com</span>
-                </a>
-              </li>
-              <li>
-                <a class="index__row" href="https://nxtgit.nxtaigen.com/">
-                  <span class="index__num">03</span>
-                  <span class="index__name">NxtGit</span>
-                  <span class="index__what">Client GitHub de bureau, archivé</span>
-                  <span class="index__domain">nxtgit.nxtaigen.com</span>
-                </a>
-              </li>
-              <li>
-                <a class="index__row" href="https://theo.nxtaigen.com/">
-                  <span class="index__num">04</span>
-                  <span class="index__name">Portfolio</span>
-                  <span class="index__what">Le développeur derrière NxtAIGen</span>
-                  <span class="index__domain">theo.nxtaigen.com</span>
-                </a>
-              </li>
-            </ol>
-          </nav>
+          <!-- Pile de fenêtres : la fenêtre de l'outil survolé dans la liste passe devant. Décorative, le contenu est dans la liste. -->
+          <div class="stack" aria-hidden="true" data-stack>
+            <div class="win" data-stack-item="nxtgit">
+              <div class="win__bar"><span class="win__url">nxtgit.nxtaigen.com</span></div>
+              <img src="/screenshots/nxtgit-800.webp" alt="" width="800" height="500" decoding="async">
+            </div>
+            <div class="win" data-stack-item="portfolio">
+              <div class="win__bar"><span class="win__url">theo.nxtaigen.com</span></div>
+              <img src="/screenshots/theo-800.webp" alt="" width="800" height="500" decoding="async">
+            </div>
+            <div class="win" data-stack-item="nxtupdate">
+              <div class="win__bar"><span class="win__url">nxtupdate.nxtaigen.com</span></div>
+              <img src="/screenshots/nxtupdate-800.webp" alt="" width="800" height="500" decoding="async">
+            </div>
+            <div class="win" data-stack-item="benchsift" data-front>
+              <div class="win__bar"><span class="win__url">benchsift.nxtaigen.com</span></div>
+              <img src="/screenshots/benchsift-800.webp" alt="" width="800" height="500" fetchpriority="high">
+            </div>
+          </div>
         </div>
       </section>
 
@@ -168,228 +244,243 @@
           <header class="section-head">
             <h2 id="outils-title">Nos outils</h2>
             <p>
-              Quatre sites, quatre usages. Chaque fiche décrit ce que fait
-              l'outil, montre une capture réelle et renvoie vers son site et
-              son code source.
+              Deux outils en ligne, un portfolio et un projet archivé. Chaque fiche
+              dit ce que fait l'outil, montre une capture réelle et renvoie vers son
+              site et son code source.
             </p>
           </header>
 
-          <article class="tool" id="benchsift" aria-labelledby="benchsift-title">
+          <article class="card tool" id="benchsift" aria-labelledby="benchsift-title">
             <div class="tool__body">
-              <h3 id="benchsift-title">
-                <a href="https://benchsift.nxtaigen.com/">BenchSift</a>
-              </h3>
+              <div class="tool__head">
+                <img class="tool__icon tool__icon--light" src="/icons/benchsift.svg" alt="" width="48" height="48" loading="lazy">
+                <div>
+                  <h3 id="benchsift-title"><a href="https://benchsift.nxtaigen.com/">BenchSift</a></h3>
+                  <p class="meta">Comparateur de modèles d'IA <span class="chip chip--live">En ligne</span></p>
+                </div>
+              </div>
               <p class="tool__desc">
-                BenchSift compare plus d'un millier de modèles d'IA selon leurs
-                scores de benchmarks, leur prix et leur vitesse de génération.
-                Vous pouvez les classer par code, mathématiques, vitesse, prix
-                ou cybersécurité, puis en comparer plusieurs côte à côte. Les
-                sources des données sont indiquées, pour choisir un modèle sur
-                des chiffres vérifiables plutôt que sur des annonces.
+                BenchSift compare plus de 1&nbsp;800 modèles d'IA&nbsp;: LLM, génération
+                d'images et de vidéos, synthèse et reconnaissance vocale. Chaque modèle
+                est classé selon ses scores de benchmarks, son prix par million de
+                tokens, sa vitesse en tokens par seconde et la taille de sa fenêtre de
+                contexte. Les données d'Artificial Analysis, d'OpenRouter et de Hugging
+                Face sont affichées côte à côte avec leurs sources, en français et en
+                anglais.
               </p>
-              <a class="visit" href="https://benchsift.nxtaigen.com/">Ouvrir benchsift.nxtaigen.com</a>
-              <figure class="shot">
-                <img
-                  src="/screenshots/benchsift-1600.webp"
-                  srcset="/screenshots/benchsift-800.webp 800w, /screenshots/benchsift-1600.webp 1600w"
-                  sizes="(min-width: 1100px) 860px, 100vw"
-                  width="1600"
-                  height="1000"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Page d'accueil de BenchSift&nbsp;: classement des modèles d'IA avec scores, prix, vitesse et taille de contexte."
-                >
-                <figcaption>Capture d'écran — benchsift.nxtaigen.com</figcaption>
-              </figure>
-            </div>
-            <div class="tool__meta">
-              <p class="tool__num">01</p>
-              <p class="status status--live">En ligne</p>
+              <ul class="points">
+                <li>Classements par score global, code, mathématiques, vitesse, prix et cybersécurité</li>
+                <li>Comparaison de plusieurs modèles côte à côte</li>
+                <li>Meilleur rapport score-prix et modèle le plus rapide mis en avant</li>
+              </ul>
               <dl class="facts">
-                <dt>Catégorie</dt>
-                <dd>Catalogue de modèles d'IA</dd>
-                <dt>Technologies</dt>
-                <dd>TanStack Start, TypeScript</dd>
-                <dt>Code</dt>
-                <dd><a href="https://github.com/scorpion7slayer/benchsift">scorpion7slayer/benchsift</a></dd>
+                <div><dt>Données</dt><dd>Artificial Analysis, OpenRouter, Hugging Face</dd></div>
+                <div><dt>Technologies</dt><dd>TanStack Start, TypeScript</dd></div>
               </dl>
+              <div class="actions">
+                <a class="button button--primary" href="https://benchsift.nxtaigen.com/">Comparer les modèles sur BenchSift</a>
+                <a class="button" href="https://github.com/scorpion7slayer/benchsift">Code source</a>
+              </div>
             </div>
+            <figure class="shot">
+              <div class="shot__bar"><span class="win__url">benchsift.nxtaigen.com</span></div>
+              <img
+                src="/screenshots/benchsift-1600.webp"
+                srcset="/screenshots/benchsift-800.webp 800w, /screenshots/benchsift-1600.webp 1600w"
+                sizes="(min-width: 1100px) 600px, (min-width: 960px) 50vw, 100vw"
+                width="1600"
+                height="1000"
+                loading="lazy"
+                decoding="async"
+                alt="Page d'accueil de BenchSift : classement des modèles d'IA avec score, prix, vitesse et taille de contexte."
+              >
+            </figure>
           </article>
 
-          <article class="tool" id="nxtupdate" aria-labelledby="nxtupdate-title">
+          <article class="card tool" id="nxtupdate" aria-labelledby="nxtupdate-title">
             <div class="tool__body">
-              <h3 id="nxtupdate-title">
-                <a href="https://nxtupdate.nxtaigen.com/">NxtUpdate</a>
-              </h3>
+              <div class="tool__head">
+                <img class="tool__icon" src="/icons/nxtupdate.svg" alt="" width="48" height="48" loading="lazy">
+                <div>
+                  <h3 id="nxtupdate-title"><a href="https://nxtupdate.nxtaigen.com/">NxtUpdate</a></h3>
+                  <p class="meta">Outil en ligne de commande pour macOS <span class="chip chip--live">En ligne</span></p>
+                </div>
+              </div>
               <p class="tool__desc">
-                NxtUpdate détecte les gestionnaires de paquets installés sur
-                votre Mac — Homebrew, npm, pnpm, Yarn, Bun, pip et Cargo — ainsi
-                que les mises à jour système de macOS. Une seule commande liste
-                ce qui est obsolète et met tout à jour, depuis une interface
-                dans le terminal ou en mode script. Un mode simulation montre ce
-                qui changerait avant d'installer quoi que ce soit.
+                NxtUpdate met à jour tout un Mac en une commande. Il détecte les
+                gestionnaires de paquets déjà installés — Homebrew, npm, pip, Cargo —
+                ainsi que les mises à jour système de macOS, liste ce qui est obsolète
+                et applique les mises à jour depuis une interface dans le terminal ou
+                en ligne de commande. Aucun fichier de configuration&nbsp;: un
+                gestionnaire absent est simplement ignoré.
               </p>
-              <a class="visit" href="https://nxtupdate.nxtaigen.com/">Ouvrir nxtupdate.nxtaigen.com</a>
-              <figure class="shot">
-                <img
-                  src="/screenshots/nxtupdate-1600.webp"
-                  srcset="/screenshots/nxtupdate-800.webp 800w, /screenshots/nxtupdate-1600.webp 1600w"
-                  sizes="(min-width: 1100px) 860px, 100vw"
-                  width="1600"
-                  height="1000"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Site de NxtUpdate&nbsp;: présentation de l'outil et commandes d'installation avec npm et Bun."
-                >
-                <figcaption>Capture d'écran — nxtupdate.nxtaigen.com</figcaption>
-              </figure>
-            </div>
-            <div class="tool__meta">
-              <p class="tool__num">02</p>
-              <p class="status status--live">En ligne</p>
-              <dl class="facts">
-                <dt>Catégorie</dt>
-                <dd>Outil en ligne de commande, macOS</dd>
-                <dt>Technologies</dt>
-                <dd>TypeScript, Bun</dd>
-                <dt>Installation</dt>
-                <dd><code>npm install -g nxtupdate</code></dd>
-                <dt>Code</dt>
-                <dd><a href="https://github.com/scorpion7slayer/NxtUpdate">scorpion7slayer/NxtUpdate</a></dd>
+              <dl class="commands">
+                <div><dt><code>nxtupdate scan</code></dt><dd>repère les gestionnaires installés</dd></div>
+                <div><dt><code>nxtupdate list</code></dt><dd>liste les paquets obsolètes</dd></div>
+                <div><dt><code>nxtupdate update --dry-run</code></dt><dd>montre ce qui changerait, sans rien installer</dd></div>
               </dl>
+              <div class="install">
+                <p class="install__title">Installer avec npm ou Bun (macOS, Bun 1.0 ou plus récent)</p>
+                <div class="install__line">
+                  <code>npm install -g nxtupdate</code>
+                  <button class="copy" type="button" data-copy="npm install -g nxtupdate" aria-label="Copier la commande npm" hidden>
+                    <svg class="copy__idle" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" /></svg>
+                    <svg class="copy__done" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+                  </button>
+                </div>
+                <div class="install__line">
+                  <code>bun add -g nxtupdate</code>
+                  <button class="copy" type="button" data-copy="bun add -g nxtupdate" aria-label="Copier la commande Bun" hidden>
+                    <svg class="copy__idle" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" /></svg>
+                    <svg class="copy__done" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+                  </button>
+                </div>
+                <p class="install__status" role="status" data-copy-status data-done="Copié :" data-fail="La copie a échoué. Sélectionnez la commande à la main."></p>
+              </div>
+              <div class="actions">
+                <a class="button button--primary" href="https://nxtupdate.nxtaigen.com/">Découvrir NxtUpdate</a>
+                <a class="button" href="https://github.com/scorpion7slayer/NxtUpdate">Code source</a>
+                <a class="button" href="https://www.npmjs.com/package/nxtupdate">Paquet npm</a>
+              </div>
             </div>
+            <figure class="shot">
+              <div class="shot__bar"><span class="win__url">nxtupdate.nxtaigen.com</span></div>
+              <img
+                src="/screenshots/nxtupdate-1600.webp"
+                srcset="/screenshots/nxtupdate-800.webp 800w, /screenshots/nxtupdate-1600.webp 1600w"
+                sizes="(min-width: 1100px) 600px, (min-width: 960px) 50vw, 100vw"
+                width="1600"
+                height="1000"
+                loading="lazy"
+                decoding="async"
+                alt="Site de NxtUpdate : présentation de l'outil dans une fenêtre de terminal et commandes d'installation avec npm et Bun."
+              >
+            </figure>
           </article>
 
-          <article class="tool" id="nxtgit" aria-labelledby="nxtgit-title">
-            <div class="tool__body">
-              <h3 id="nxtgit-title">
-                <a href="https://nxtgit.nxtaigen.com/">NxtGit</a>
-              </h3>
-              <p class="tool__desc">
-                NxtGit est un client GitHub de bureau pour macOS et Windows,
-                construit avec Tauri, React et Rust. Il réunit dans une seule
-                fenêtre vos dépôts, issues et pull requests, la relecture de
-                code et un assistant IA compatible avec plusieurs fournisseurs.
-                Le projet est archivé&nbsp;: il ne reçoit plus de mises à jour, mais
-                son code et ses dernières versions restent disponibles.
-              </p>
-              <a class="visit" href="https://nxtgit.nxtaigen.com/">Ouvrir nxtgit.nxtaigen.com</a>
+          <div class="tools__pair">
+            <article class="card tool tool--compact" id="portfolio" aria-labelledby="portfolio-title">
               <figure class="shot">
-                <img
-                  src="/screenshots/nxtgit-1600.webp"
-                  srcset="/screenshots/nxtgit-800.webp 800w, /screenshots/nxtgit-1600.webp 1600w"
-                  sizes="(min-width: 1100px) 860px, 100vw"
-                  width="1600"
-                  height="1000"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Application NxtGit&nbsp;: tableau de bord avec la liste des dépôts, issues, pull requests et l'activité récente."
-                >
-                <figcaption>Capture d'écran — application NxtGit sur macOS</figcaption>
-              </figure>
-            </div>
-            <div class="tool__meta">
-              <p class="tool__num">03</p>
-              <p class="status status--archived">Archivé</p>
-              <dl class="facts">
-                <dt>Catégorie</dt>
-                <dd>Client GitHub, macOS et Windows</dd>
-                <dt>Technologies</dt>
-                <dd>Tauri, React, Rust</dd>
-                <dt>Code</dt>
-                <dd><a href="https://github.com/scorpion7slayer/NxtGit">scorpion7slayer/NxtGit</a></dd>
-              </dl>
-            </div>
-          </article>
-
-          <article class="tool" id="portfolio" aria-labelledby="portfolio-title">
-            <div class="tool__body">
-              <h3 id="portfolio-title">
-                <a href="https://theo.nxtaigen.com/">Portfolio de Théo</a>
-              </h3>
-              <p class="tool__desc">
-                Mon site personnel, où je présente mon parcours de développeur
-                web, les langages et les outils que j'utilise au quotidien. On y
-                trouve aussi tous mes projets, y compris ceux qui ne sont pas
-                publiés sous NxtAIGen. C'est le meilleur endroit pour me
-                contacter.
-              </p>
-              <a class="visit" href="https://theo.nxtaigen.com/">Ouvrir theo.nxtaigen.com</a>
-              <figure class="shot">
+                <div class="shot__bar"><span class="win__url">theo.nxtaigen.com</span></div>
                 <img
                   src="/screenshots/theo-1600.webp"
                   srcset="/screenshots/theo-800.webp 800w, /screenshots/theo-1600.webp 1600w"
-                  sizes="(min-width: 1100px) 860px, 100vw"
+                  sizes="(min-width: 1100px) 560px, (min-width: 960px) 45vw, 100vw"
                   width="1600"
                   height="1000"
                   loading="lazy"
                   decoding="async"
-                  alt="Page d'accueil du portfolio de Théo&nbsp;: titre «&nbsp;Développeur Web&nbsp;», liens vers les projets et le contact."
+                  alt="Portfolio de Théo Darville : titre « Développeur web en Belgique », liens vers les projets et le contact."
                 >
-                <figcaption>Capture d'écran — theo.nxtaigen.com</figcaption>
               </figure>
-            </div>
-            <div class="tool__meta">
-              <p class="tool__num">04</p>
-              <p class="status status--live">En ligne</p>
-              <dl class="facts">
-                <dt>Catégorie</dt>
-                <dd>Site personnel</dd>
-                <dt>Technologies</dt>
-                <dd>HTML, CSS, JavaScript</dd>
-                <dt>Code</dt>
-                <dd><a href="https://github.com/scorpion7slayer/portfolio">scorpion7slayer/portfolio</a></dd>
-              </dl>
-            </div>
-          </article>
+              <div class="tool__body">
+                <div class="tool__head">
+                  <img class="tool__icon" src="/icons/theo.svg" alt="" width="48" height="48" loading="lazy">
+                  <div>
+                    <h3 id="portfolio-title"><a href="https://theo.nxtaigen.com/">Portfolio de Théo Darville</a></h3>
+                    <p class="meta">Développeur web en Belgique <span class="chip chip--live">En ligne</span></p>
+                  </div>
+                </div>
+                <p class="tool__desc">
+                  Mon parcours, les langages que j'utilise au quotidien — HTML, CSS,
+                  JavaScript, PHP, Tailwind CSS — et tous mes projets, y compris ceux
+                  qui ne sont pas publiés sous NxtAIGen, comme une extension Chrome et
+                  Firefox. C'est aussi là que l'on peut me contacter.
+                </p>
+                <div class="actions">
+                  <a class="button button--primary" href="https://theo.nxtaigen.com/">Voir le portfolio</a>
+                  <a class="button" href="https://github.com/scorpion7slayer/portfolio">Code source</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="card tool tool--compact" id="nxtgit" aria-labelledby="nxtgit-title">
+              <figure class="shot">
+                <div class="shot__bar"><span class="win__url">nxtgit.nxtaigen.com</span></div>
+                <img
+                  src="/screenshots/nxtgit-1600.webp"
+                  srcset="/screenshots/nxtgit-800.webp 800w, /screenshots/nxtgit-1600.webp 1600w"
+                  sizes="(min-width: 1100px) 560px, (min-width: 960px) 45vw, 100vw"
+                  width="1600"
+                  height="1000"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Application NxtGit : tableau de bord avec la liste des dépôts, issues, pull requests et l'activité récente."
+                >
+              </figure>
+              <div class="tool__body">
+                <div class="tool__head">
+                  <span class="tool__icon tool__icon--initials" aria-hidden="true">NG</span>
+                  <div>
+                    <h3 id="nxtgit-title"><a href="https://nxtgit.nxtaigen.com/">NxtGit</a></h3>
+                    <p class="meta">Client GitHub de bureau <span class="chip chip--archived">Archivé</span></p>
+                  </div>
+                </div>
+                <p class="tool__desc">
+                  Un client GitHub pour macOS, Windows et Linux, construit avec Tauri,
+                  React et Rust&nbsp;: dépôts, issues, pull requests, relecture de code
+                  et assistant IA dans une seule fenêtre. Le projet est archivé&nbsp;: il
+                  ne reçoit plus de mises à jour ni de correctifs de sécurité, mais son
+                  code reste consultable.
+                </p>
+                <div class="actions">
+                  <a class="button" href="https://nxtgit.nxtaigen.com/">Voir le site de NxtGit</a>
+                  <a class="button" href="https://github.com/scorpion7slayer/NxtGit">Code archivé</a>
+                </div>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
 
       <section class="about" id="a-propos" aria-labelledby="a-propos-title">
-        <div class="wrap about__grid">
-          <h2 id="a-propos-title">Une personne, tout en public.</h2>
-          <div class="about__text">
-            <p>
-              Je m'appelle Théo et je suis développeur web en Belgique.
-              NxtAIGen est le nom sous lequel je publie mes outils&nbsp;: je les
-              conçois, je les code et je les maintiens seul.
-            </p>
-            <p>
-              Le code de chaque projet est ouvert sur GitHub. Quand un outil
-              n'est plus maintenu, je l'indique clairement, comme pour NxtGit,
-              plutôt que de le laisser vieillir en silence.
-            </p>
-            <div class="actions">
-              <a class="button" href="https://theo.nxtaigen.com/">Voir mon portfolio</a>
-              <a class="button" href="https://github.com/scorpion7slayer" rel="me">Profil GitHub</a>
+        <div class="wrap">
+          <div class="card about__card">
+            <img class="about__avatar" src="/icons/theo.svg" alt="" width="72" height="72" loading="lazy">
+            <div class="about__text">
+              <h2 id="a-propos-title">Une seule personne, tout le code en public</h2>
+              <p>
+                Je m'appelle Théo Darville, développeur web en Belgique. NxtAIGen est
+                le nom sous lequel je publie mes outils&nbsp;: je les conçois, je les
+                code et je les maintiens seul.
+              </p>
+              <p>
+                Le code de chaque projet est ouvert sur GitHub. Quand un outil n'est
+                plus maintenu, je l'indique clairement, comme pour NxtGit, plutôt que
+                de le laisser vieillir en silence.
+              </p>
+              <div class="actions">
+                <a class="button button--primary" href="https://theo.nxtaigen.com/">Me contacter</a>
+                <a class="button" href="https://github.com/scorpion7slayer" rel="me">Profil GitHub</a>
+              </div>
             </div>
           </div>
         </div>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="wrap site-footer__grid">
-        <div class="site-footer__brand">
+    <footer class="footer">
+      <div class="wrap footer__grid">
+        <div class="footer__brand">
           <a class="brand" href="/">
-            <img src="/logo.svg" alt="" width="28" height="28">
+            <img src="/logo.svg" alt="" width="32" height="32">
             <span>NxtAIGen</span>
           </a>
           <p>Outils open source conçus et publiés par un développeur indépendant.</p>
         </div>
 
         <nav aria-labelledby="footer-tools">
-          <h2 class="site-footer__title" id="footer-tools">Outils</h2>
+          <h2 class="footer__title" id="footer-tools">Outils</h2>
           <ul>
             <li><a href="https://benchsift.nxtaigen.com/">BenchSift</a></li>
             <li><a href="https://nxtupdate.nxtaigen.com/">NxtUpdate</a></li>
-            <li><a href="https://nxtgit.nxtaigen.com/">NxtGit</a></li>
             <li><a href="https://theo.nxtaigen.com/">Portfolio de Théo</a></li>
+            <li><a href="https://nxtgit.nxtaigen.com/">NxtGit (archivé)</a></li>
           </ul>
         </nav>
 
         <nav aria-labelledby="footer-code">
-          <h2 class="site-footer__title" id="footer-code">Code source</h2>
+          <h2 class="footer__title" id="footer-code">Code source</h2>
           <ul>
             <li><a href="https://github.com/scorpion7slayer/benchsift">BenchSift sur GitHub</a></li>
             <li><a href="https://github.com/scorpion7slayer/NxtUpdate">NxtUpdate sur GitHub</a></li>
@@ -398,7 +489,7 @@
           </ul>
         </nav>
       </div>
-      <div class="wrap site-footer__bottom">
+      <div class="wrap footer__bottom">
         <p>© 2026 NxtAIGen</p>
         <a class="cloudflare" href="https://www.cloudflare.com/">
           Hébergé sur
